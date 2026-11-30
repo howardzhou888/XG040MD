@@ -7,10 +7,11 @@
 | 项目 | 内容 |
 |---|---|
 | 机型 | Nokia **XG-040G-MD**（UBI，SoC Airoha AN7581，内核 6.18） |
-| 代理 | **OpenClash**（dev 最新版）+ **Nikki Concord**（服务 → Nikki Concord，预编译 v0.1.0-r31 aarch64_cortex-a53，内置 Concord 内核与 Zashboard 面板，独立于 OpenClash 并存） |
+| 代理 | **OpenClash**（dev 最新版）+ **Nikki Concord**（服务 → Nikki Concord，预编译 v0.1.0-r41 aarch64_cortex-a53，内置 Concord 内核与 Zashboard 面板，独立于 OpenClash 并存） |
 | USB 无线网卡 | **MT7921AU/MT7921U**（kmod-mt7921u + MT7961 固件，6.18 树内驱动解决兼容性）、**MT7612U**（kmod-mt76x2u）、**RTL8821CU/RTL8811CU**（kmod-rtw88-8821cu）、**RTL8822BU/88x2bu**（kmod-rtw88-8822bu）、**RTL8812AU**（kmod-rtw88-8812au）、**RTL8814AU**（kmod-rtw88-8814au）、rtl8xxxu 兜底；配 wireless-regdb + wpad-openssl + iw |
 | 定时重启 | luci-app-autoreboot + luci-i18n-autoreboot-zh-cn（系统 → 定时重启） |
 | Web 终端 | luci-app-ttyd + luci-i18n-ttyd-zh-cn（系统 → ttyd 终端） |
+| 文件管理 | luci-app-harbor-file + 中文包（[destan19/luci-app-harbor-file](https://github.com/destan19/luci-app-harbor-file)，服务 → Harbor File） |
 | 主机名 | **XG-040G-MD**（首次开机 LuCI 概览页即显示） |
 | NTP 候选服务器 | ntp.ntsc.ac.cn / ntp1.aliyun.com / cn.pool.ntp.org / time.cloudflare.com |
 | 语言 | 全量简体中文菜单（LUCI_LANG_zh_Hans 总开关 + 各应用 zh-cn 包 + Nikki Concord 自带 zh-cn） |

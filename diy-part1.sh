@@ -20,12 +20,14 @@ readonly PKGINFO="tmp/.packageinfo"
 # 插件开关（显式声明每一个，避免未定义变量）
 # ---------------------------------------------------------
 readonly ADD_AIROHA_NPU=true    # luci-app-airoha-npu（Airoha SoC 状态页）
+readonly ADD_HARBOR_FILE=true   # luci-app-harbor-file（Harbor 文件管理，依赖 luci-compat）
 
 # ---------------------------------------------------------
 # 插件清单——"开关 + 仓库 + 目录 + 分支"集中在这里
 # ---------------------------------------------------------
 readonly PKG_LIST=(
   "luci-app-airoha-npu|${ADD_AIROHA_NPU}|https://github.com/luanmuc/luci-app-airoha-npu|main"
+  "luci-app-harbor-file|${ADD_HARBOR_FILE}|https://github.com/destan19/luci-app-harbor-file|main"
 )
 
 log()     { echo "[$(date '+%H:%M:%S')] $*"; }
@@ -106,11 +108,16 @@ for entry in "${PKG_LIST[@]}"; do
 done
 endgroup
 
-# 特殊处理：个别仓库根目录 + 同名子目录各放一份会打断扫描
-if [ "$ADD_AIROHA_NPU" = "true" ] && [ -d "$PKG_DIR/luci-app-airoha-npu/luci-app-airoha-npu" ]; then
-  rm -rf "$PKG_DIR/luci-app-airoha-npu/luci-app-airoha-npu"
-  log "  ✂ 已移除重复嵌套目录: luci-app-airoha-npu/luci-app-airoha-npu"
-fi
+# 特殊处理：个别仓库根目录 + 同名子目录各放一份会打断扫描（通用清理）
+while IFS= read -r mkfile; do
+  pkg_dir="$(dirname "$mkfile")"
+  pkg_name="$(basename "$pkg_dir")"
+  nested="$pkg_dir/$pkg_name"
+  if [ -d "$nested" ] && [ -f "$nested/Makefile" ]; then
+    rm -rf "$nested"
+    log "  ✂ 已移除重复嵌套目录: $pkg_name/$pkg_name"
+  fi
+done < <(find "$PKG_DIR" -mindepth 2 -maxdepth 2 -type f -name Makefile)
 
 (( ${#FAILED_PKGS[@]} == 0 )) || die "以下插件克隆失败: ${FAILED_PKGS[*]}"
 
@@ -128,7 +135,7 @@ endgroup
 
 group "必装插件硬校验"
 # config 里已写 =y 的包都必须出现在这里，否则 defconfig 会静默剔除
-CRITICAL_PKGS=(luci-app-airoha-npu)
+CRITICAL_PKGS=(luci-app-airoha-npu luci-app-harbor-file)
 
 [ -f feeds/luci/luci.mk ] || die "feeds/luci/luci.mk 缺失，LuCI app 无法解析"
 

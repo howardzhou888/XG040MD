@@ -588,7 +588,7 @@ jobs:
           # defconfig 会把 .config 里的 =y 当无效符号静默删除
           # =========================================================
           OPT_MISS=""
-          for p in luci-app-airoha-npu; do
+          for p in luci-app-airoha-npu luci-app-harbor-file; do
             if ! grep -q "^CONFIG_PACKAGE_${p}=y" .config; then
               OPT_MISS="$OPT_MISS $p"
               echo "::warning::${p} 在 defconfig 后未启用"
@@ -614,6 +614,7 @@ jobs:
             kmod-mac80211 kmod-cfg80211 wireless-regdb wpad-openssl iw \
             luci-app-autoreboot luci-i18n-autoreboot-zh-cn \
             luci-app-ttyd luci-i18n-ttyd-zh-cn \
+            luci-app-harbor-file luci-i18n-harbor-file-zh-cn \
             yq luci-i18n-base-zh-cn luci-i18n-pon-zh-cn luci-i18n-iptv-zh-cn; do
             if ! grep -q "^CONFIG_PACKAGE_${p}=y" .config; then
               XG_MISS="$XG_MISS $p"

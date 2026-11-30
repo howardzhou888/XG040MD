@@ -24,9 +24,11 @@ ENABLE_SYSCTL_TUNING="${ENABLE_SYSCTL_TUNING:-1}"     # [7.9] sysctl 调优开�
 # [12] Nikki Concord 预编译包（aarch64_cortex-a53，ponwrt = ImmortalWrt master/apk，
 #      ipk 数据段与 apk 内容一致，解包注入 rootfs 不受包管理器差异影响）
 NIKKI_REPO="${NIKKI_REPO:-user-7392/nikki-concord}"
-NIKKI_TAG="${NIKKI_TAG:-v0.1.0-r31}"
+NIKKI_TAG="${NIKKI_TAG:-v0.1.0-r41}"                  # 2026-11-30 更新：r31 -> r41
 NIKKI_ARCH="${NIKKI_ARCH:-aarch64_cortex-a53}"
-NIKKI_PKG_NAME="luci-app-nikki-concord-0.1.0-r31_${NIKKI_ARCH}.ipk"
+# 从 tag 提取版本号生成 ipk 文件名（v0.1.0-r41 -> 0.1.0-r41）
+NIKKI_VER="${NIKKI_TAG#v}"
+NIKKI_PKG_NAME="luci-app-nikki-concord-${NIKKI_VER}_${NIKKI_ARCH}.ipk"
 NIKKI_URL="https://github.com/${NIKKI_REPO}/releases/download/${NIKKI_TAG}/${NIKKI_PKG_NAME}"
 
 # [13] MT7921AU 固件兜底仓库（kmod-mt7921-firmware 已自带同名固件，此处仅兜底）
